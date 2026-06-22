@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaizen CRM — Sahil Sinha</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="logo-k">K</div>
+      <div>
+        <div class="logo-title">Kaizen CRM</div>
+        <div class="logo-sub">by Sahil Sinha</div>
+      </div>
+    </div>
+    <p class="login-hint">Enter access code</p>
+    <div class="pin-row" id="pinRow">
+      <input class="pin-input" maxlength="1" type="password" inputmode="numeric" />
+      <input class="pin-input" maxlength="1" type="password" inputmode="numeric" />
+      <input class="pin-input" maxlength="1" type="password" inputmode="numeric" />
+      <input class="pin-input" maxlength="1" type="password" inputmode="numeric" />
+      <input class="pin-input" maxlength="1" type="password" inputmode="numeric" />
+      <input class="pin-input" maxlength="1" type="password" inputmode="numeric" />
+    </div>
+    <p class="pin-error" id="pinError"></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-k">K</div>
+      <div>
+        <div class="logo-title">Kaizen CRM</div>
+        <div class="logo-sub">by Sahil Sinha</div>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="dashboard">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-btn" data-view="pipeline">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Pipeline
+      </button>
+      <button class="nav-btn" data-view="clients">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Clients
+      </button>
+      <button class="nav-btn" data-view="notes">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Notes
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="from-badge">
+        <div class="from-dot"></div>
+        <div>
+          <div class="from-label">Logged in as</div>
+          <div class="from-email">Sahil Sinha</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="view-dashboard" class="view active">
+      <div class="view-header">
+        <h1>Dashboard</h1>
+        <p id="dashDate"></p>
+      </div>
+
+      <div class="stat-grid" id="statGrid"></div>
+
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-label">Pipeline by Stage</div>
+          <div id="stageChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Monthly New Clients</div>
+          <div id="monthlyChart"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px">
+        <div class="card-label">Recent Activity</div>
+        <div id="recentActivity"></div>
+      </div>
+    </div>
+
+    <!-- PIPELINE -->
+    <div id="view-pipeline" class="view">
+      <div class="view-header-row">
+        <div>
+          <h1>Pipeline</h1>
+          <p>Drag clients across stages to update their status.</p>
+        </div>
+        <button class="btn-green" onclick="openAddClientModal()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Client
+        </button>
+      </div>
+      <div class="pipeline-board" id="pipelineBoard"></div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div id="view-clients" class="view">
+      <div class="view-header-row">
+        <div>
+          <h1>All Clients</h1>
+          <p>Full client list with details and notes.</p>
+        </div>
+        <button class="btn-green" onclick="openAddClientModal()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Client
+        </button>
+      </div>
+      <div style="margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap;">
+        <input id="clientSearch" type="text" placeholder="Search name, company, email…" oninput="renderClients()" style="max-width:280px;" />
+        <select id="stageFilter" onchange="renderClients()" style="max-width:180px;">
+          <option value="">All Stages</option>
+          <option>Lead</option>
+          <option>Contacted</option>
+          <option>Proposal Sent</option>
+          <option>Onboarded</option>
+          <option>Completed</option>
+        </select>
+      </div>
+      <div id="clientsTable"></div>
+      <div id="noClients" class="empty-state" style="display:none">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <p>No clients yet. Add one to get started.</p>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div id="view-notes" class="view">
+      <div class="view-header-row">
+        <div>
+          <h1>Notes</h1>
+          <p>Quick notes tied to clients or general.</p>
+        </div>
+        <button class="btn-green" onclick="openAddNoteModal()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Note
+        </button>
+      </div>
+      <div style="margin-bottom:16px;">
+        <input id="noteSearch" type="text" placeholder="Search notes…" oninput="renderNotes()" style="max-width:280px;" />
+      </div>
+      <div id="notesList"></div>
+      <div id="noNotes" class="empty-state" style="display:none">
+        <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <p>No notes yet.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CLIENT MODAL -->
+<div id="clientModal" class="modal-overlay" onclick="closeClientModal()">
+  <div class="modal modal-lg" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="clientModalTitle">Add Client</div>
+      <button class="modal-close" onclick="closeClientModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field"><label>Full Name *</label><input id="cName" type="text" placeholder="Rahul Mehta" /></div>
+        <div class="field"><label>Company</label><input id="cCompany" type="text" placeholder="Acme Exports Pvt Ltd" /></div>
+      </div>
+      <div class="form-row" style="margin-top:12px">
+        <div class="field"><label>Email *</label><input id="cEmail" type="email" placeholder="rahul@acme.com" /></div>
+        <div class="field"><label>Phone</label><input id="cPhone" type="text" placeholder="+91 98765 43210" /></div>
+      </div>
+      <div class="form-row" style="margin-top:12px">
+        <div class="field"><label>City</label><input id="cCity" type="text" placeholder="Mumbai" /></div>
+        <div class="field"><label>Program / Service</label><input id="cProgram" type="text" placeholder="Kaizen Green" /></div>
+      </div>
+      <div class="form-row" style="margin-top:12px">
+        <div class="field">
+          <label>Stage</label>
+          <select id="cStage">
+            <option>Lead</option>
+            <option>Contacted</option>
+            <option>Proposal Sent</option>
+            <option>Onboarded</option>
+            <option>Completed</option>
+          </select>
+        </div>
+        <div class="field"><label>Deal Value (₹)</label><input id="cValue" type="number" placeholder="50000" /></div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Source</label>
+        <input id="cSource" type="text" placeholder="Instagram / Referral / LinkedIn…" />
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Notes</label>
+        <textarea id="cNotes" rows="3" placeholder="Any initial notes about this client…"></textarea>
+      </div>
+    </div>
+    <input type="hidden" id="cEditId" />
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeClientModal()">Cancel</button>
+      <button class="btn-green" onclick="confirmSaveClient()">Save Client</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTE MODAL -->
+<div id="noteModal" class="modal-overlay" onclick="closeNoteModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="noteModalTitle">Add Note</div>
+      <button class="modal-close" onclick="closeNoteModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Title *</label>
+        <input id="nTitle" type="text" placeholder="Call with Rahul — follow up on proposal" />
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Linked Client</label>
+        <select id="nClient">
+          <option value="">General / No client</option>
+        </select>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Note *</label>
+        <textarea id="nBody" rows="6" placeholder="Write your note here…"></textarea>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>Follow-up Date</label>
+        <input id="nFollowup" type="date" />
+      </div>
+    </div>
+    <input type="hidden" id="nEditId" />
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeNoteModal()">Cancel</button>
+      <button class="btn-green" onclick="confirmSaveNote()">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- CLIENT DETAIL MODAL -->
+<div id="detailModal" class="modal-overlay" onclick="closeDetailModal()">
+  <div class="modal modal-lg" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="detailName"></div>
+      <button class="modal-close" onclick="closeDetailModal()">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-footer" id="detailFooter"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
